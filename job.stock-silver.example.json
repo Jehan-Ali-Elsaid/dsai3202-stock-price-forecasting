@@ -1,0 +1,26 @@
+{
+  "name": "DSAI3202 Stock Phase 1 \u2014 stock lake",
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "stock_foundation",
+      "existing_cluster_id": "REPLACE_WITH_APPROVED_COMPUTE_ID",
+      "max_retries": 0,
+      "timeout_seconds": 7200,
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/60100358@udst.edu.qa/DSAI3202_Phase1/01_stock_silver",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "catalog": "dsai3202_databricks",
+          "schema": "s_60100358",
+          "scenario": "full",
+          "code_version": "REPLACE_WITH_COMMIT_CONTAINING_THIS_NOTEBOOK",
+          "max_reject_fraction": "0.10",
+          "max_price": "",
+          "price_policy_note": "",
+          "register_tables": "false"
+        }
+      }
+    }
+  ]
+}

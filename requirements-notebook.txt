@@ -1,0 +1,2 @@
+# Use Databricks Runtime's own Spark and Delta packages.
+matplotlib==3.10.8

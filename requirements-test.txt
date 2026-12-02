@@ -1,0 +1,3 @@
+# Separate local test environment only; Java 17 or 21 required.
+pyspark==4.0.1
+matplotlib==3.10.8
