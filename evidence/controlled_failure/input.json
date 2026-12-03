@@ -1,0 +1,154 @@
+{
+  "candidate_inventory_sha256": "116edc152969fae5173abd3525a045a537659d98f452b63d64b9b9d0dd0b9f74",
+  "candidate_path": "abfss://processed@stockforcasting60100358.dfs.core.windows.net/stock_phase1/workflow_v3/quality_test/runs/751026847144887/candidate",
+  "code_version": "768181948c44f6eb194685bc07f60c53a2259578",
+  "compare_to": "152883097264826",
+  "contract": {
+    "clean_types": {
+      "close": "double",
+      "date": "date",
+      "dividends": "double",
+      "high": "double",
+      "low": "double",
+      "open": "double",
+      "stock_splits": "double",
+      "ticker": "string",
+      "trade_year": "int",
+      "volume": "double"
+    },
+    "core_function_sha256": "76a4287f97f59e9a9dd4869cc3f5bd40bb419763c407a2fc22e0f5d73f2aac14",
+    "duplicate_policy": "Keep one exact normalized key; reject every conflicting otherwise-valid key.",
+    "feature_version": "features_v2",
+    "features": [
+      {
+        "available_at": "After this session opens, before its close.",
+        "definition": "Current trading session opening price; also the baseline prediction.",
+        "justification": "Sets the current price level and a directly comparable Open-only baseline.",
+        "name": "open_price",
+        "source": [
+          "open"
+        ],
+        "type": "double"
+      },
+      {
+        "available_at": "After that earlier session closes.",
+        "definition": "Previous accepted close for the same ticker.",
+        "justification": "Captures the latest earlier accepted price level without using the current label.",
+        "name": "previous_close",
+        "source": [
+          "close"
+        ],
+        "type": "double"
+      },
+      {
+        "available_at": "After the five earlier sessions close.",
+        "definition": "Mean of exactly five strictly earlier accepted closes; otherwise null.",
+        "justification": "Summarizes recent price level across five earlier accepted sessions.",
+        "name": "mean_close_previous_5",
+        "source": [
+          "close"
+        ],
+        "type": "double"
+      },
+      {
+        "available_at": "After that earlier session closes.",
+        "definition": "Previous accepted session (High - Low) / Close.",
+        "justification": "Measures earlier intraday range relative to its closing price.",
+        "name": "previous_range_fraction",
+        "source": [
+          "high",
+          "low",
+          "close"
+        ],
+        "type": "double"
+      },
+      {
+        "available_at": "After that earlier session closes.",
+        "definition": "log(1 + previous accepted Volume); null for unavailable volume.",
+        "justification": "Compresses the scale of earlier trading volume while retaining missingness.",
+        "name": "log_previous_volume",
+        "source": [
+          "volume"
+        ],
+        "type": "double"
+      }
+    ],
+    "final_date_policy": "Precautionary exclusion after the cutoff; an incomplete session is suspected, not established.",
+    "first_year": 1962,
+    "key": [
+      "ticker",
+      "date"
+    ],
+    "last_complete_date": "2024-11-01",
+    "last_year": 2024,
+    "max_price": null,
+    "max_reject_fraction": 0.1,
+    "missing_policy": "Reject absent key/OHLC; retain absent optional numeric values; never impute the label.",
+    "ohlc_relative_tolerance": 1e-06,
+    "price_policy_note": "",
+    "registration": {
+      "catalog": "dsai3202_databricks",
+      "enabled": true,
+      "schema": "s_60100358"
+    },
+    "required_prices": [
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "workflow_revision": "stock-workflow-v3-2026-12-03"
+  },
+  "contract_sha256": "0443043c39392b1213103a34277b777b2eb5adb471777c18557a6cd55ba99bbf",
+  "environment": {
+    "matplotlib": "3.10.0",
+    "python": "3.12.3",
+    "spark": "4.1.0"
+  },
+  "expected_rows": 4,
+  "input_inventory_sha256": "fdb99241659eb058f4ad864f683e44bed618032396bb5d5011719479947b6ea6",
+  "input_path": "abfss://processed@stockforcasting60100358.dfs.core.windows.net/stock_phase1/workflow_v3/quality_test/runs/751026847144887/input",
+  "input_version": "2d5656cda697794c9c5c1ba8f44695a5e4c7f60a6da7157fbf138d24090c48f8",
+  "inventory_hash_scope": "Names, sizes and modification times; not file-content hashes.",
+  "prepare_seconds": 70.123,
+  "publication_before_test": {
+    "candidate_inventory_sha256": "e02fbd7224e14933025287499d9b2ef0199f86f6c4e4bbe3f4964b3e6b32586d",
+    "catalog_sha256": "1ac90a308d10e6723b155c3508125d3b5549ab0a1416031b654b8275ce620185",
+    "features_inventory_sha256": "2ebb576f41eb59d9b468159903f0f7f26be4a4892d544ce77601162e9c6666e3",
+    "output_version": "50f400a9b5b93a836e3994b0bcd701a0bb90aa3bbf7161adf6d44d3697e7775c",
+    "registered_table_locations": {
+      "stock_features_v2_run_152883097264826": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/features_v2",
+      "stock_silver_v3_152883097264826": "abfss://processed@stockforcasting60100358.dfs.core.windows.net/stock_phase1/workflow_v3/full/runs/152883097264826/silver"
+    },
+    "run_id": "152883097264826",
+    "silver_delta_version": 0,
+    "success_sha256": "5d989667c4073cc03a90b58ca4472e87983146fd0d6ff7afa326163214ae7843"
+  },
+  "reject_reason_counts": {
+    "inconsistent_ohlc": 1,
+    "missing_close": 1,
+    "missing_ticker": 1,
+    "negative_volume": 1
+  },
+  "rejected_inventory_sha256": "a833ad96dd2e218915b8aaa8f6efc2f4a8ffed371cc0194a354c7fcb990b1922",
+  "rejected_path": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/quality_test/runs/751026847144887/rejected",
+  "row_counts": {
+    "accepted": 0,
+    "input": 4,
+    "rejected": 4
+  },
+  "run_id": "751026847144887",
+  "scenario": "quality_test",
+  "source_identity": {
+    "expected_rows": 4,
+    "kind": "separate_synthetic_stock_fixture",
+    "mutations": [
+      "missing_close",
+      "inconsistent_ohlc",
+      "negative_volume",
+      "missing_ticker"
+    ]
+  },
+  "started_utc": "2026-12-03T04:06:16.362136+00:00",
+  "workflow_revision": "stock-workflow-v3-2026-12-03"
+}

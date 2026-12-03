@@ -1,0 +1,28 @@
+{
+  "population": "all retained input records; no sample",
+  "rows_by_year": [
+    {
+      "count": 4,
+      "trade_year": 2024
+    }
+  ],
+  "sampled": false,
+  "summary": {
+    "finite_close_rows": 3,
+    "first_date": "2024-01-02",
+    "last_date": "2024-01-02",
+    "maximum_finite_close": 102.0,
+    "minimum_finite_close": 102.0,
+    "missing_Close": 1,
+    "missing_Date": 0,
+    "missing_Dividends": 0,
+    "missing_High": 0,
+    "missing_Low": 0,
+    "missing_Open": 0,
+    "missing_Stock_Splits": 0,
+    "missing_Ticker": 1,
+    "missing_Volume": 0,
+    "rows": 4,
+    "tickers": 4
+  }
+}

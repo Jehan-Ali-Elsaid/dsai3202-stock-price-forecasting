@@ -1,0 +1,100 @@
+{
+  "checked_utc": "2026-12-03T04:07:53.396097+00:00",
+  "contract_sha256": "0443043c39392b1213103a34277b777b2eb5adb471777c18557a6cd55ba99bbf",
+  "failed_rules": [
+    "accepted_nonempty",
+    "reject_fraction"
+  ],
+  "input_version": "2d5656cda697794c9c5c1ba8f44695a5e4c7f60a6da7157fbf138d24090c48f8",
+  "passed": false,
+  "row_counts": {
+    "accepted": 0,
+    "input": 4,
+    "rejected": 4
+  },
+  "rules": [
+    {
+      "detail": [],
+      "passed": true,
+      "policy": "fail",
+      "rule": "schema"
+    },
+    {
+      "detail": {
+        "accepted": 0,
+        "input": 4,
+        "rejected": 4
+      },
+      "passed": true,
+      "policy": "fail",
+      "rule": "input_count"
+    },
+    {
+      "detail": {
+        "accepted": 0,
+        "input": 4,
+        "rejected": 4
+      },
+      "passed": true,
+      "policy": "fail",
+      "rule": "row_accounting"
+    },
+    {
+      "detail": {
+        "accepted": 0
+      },
+      "passed": false,
+      "policy": "fail",
+      "rule": "accepted_nonempty"
+    },
+    {
+      "detail": {
+        "fraction": 1.0,
+        "maximum": 0.1
+      },
+      "passed": false,
+      "policy": "quarantine",
+      "rule": "reject_fraction"
+    },
+    {
+      "detail": {
+        "invalid_rows": 0
+      },
+      "passed": true,
+      "policy": "fail",
+      "rule": "accepted_stock_rules"
+    },
+    {
+      "detail": {
+        "duplicate_keys": 0
+      },
+      "passed": true,
+      "policy": "fail",
+      "rule": "unique_ticker_date"
+    },
+    {
+      "detail": {
+        "dividends": 0,
+        "stock_splits": 0,
+        "volume": 0
+      },
+      "passed": true,
+      "policy": "warn",
+      "rule": "missing_optional_values"
+    },
+    {
+      "detail": {
+        "inconsistent_ohlc": 1,
+        "missing_close": 1,
+        "missing_ticker": 1,
+        "negative_volume": 1
+      },
+      "passed": true,
+      "policy": "fail",
+      "rule": "reject_reason_accounting"
+    }
+  ],
+  "run_id": "751026847144887",
+  "scenario": "quality_test",
+  "validate_seconds": 5.031
+}

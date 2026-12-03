@@ -1,0 +1,109 @@
+{
+  "name": "DSAI3202 Stock Phase 1 - Three Tasks",
+  "email_notifications": {
+    "no_alert_for_skipped_runs": false
+  },
+  "webhook_notifications": {},
+  "timeout_seconds": 0,
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "prepare",
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/60100358@udst.edu.qa/DSAI3202_Phase1/Stock_Workflow/01_prepare",
+        "source": "WORKSPACE"
+      },
+      "existing_cluster_id": "1202-160636-oxdrdgow",
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "webhook_notifications": {},
+      "disabled": false
+    },
+    {
+      "task_key": "validate",
+      "depends_on": [
+        {
+          "task_key": "prepare"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/60100358@udst.edu.qa/DSAI3202_Phase1/Stock_Workflow/02_validate",
+        "source": "WORKSPACE"
+      },
+      "existing_cluster_id": "1202-160636-oxdrdgow",
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "webhook_notifications": {},
+      "disabled": false
+    },
+    {
+      "task_key": "publish",
+      "depends_on": [
+        {
+          "task_key": "validate"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/60100358@udst.edu.qa/DSAI3202_Phase1/Stock_Workflow/03_publish",
+        "source": "WORKSPACE"
+      },
+      "existing_cluster_id": "1202-160636-oxdrdgow",
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "webhook_notifications": {},
+      "disabled": false
+    }
+  ],
+  "queue": {
+    "enabled": true
+  },
+  "parameters": [
+    {
+      "name": "catalog",
+      "default": "dsai3202_databricks"
+    },
+    {
+      "name": "code_version",
+      "default": "768181948c44f6eb194685bc07f60c53a2259578"
+    },
+    {
+      "name": "compare_to",
+      "default": ""
+    },
+    {
+      "name": "lake",
+      "default": "stockforcasting60100358"
+    },
+    {
+      "name": "max_price",
+      "default": ""
+    },
+    {
+      "name": "max_reject_fraction",
+      "default": "0.10"
+    },
+    {
+      "name": "price_policy_note",
+      "default": ""
+    },
+    {
+      "name": "register_tables",
+      "default": "true"
+    },
+    {
+      "name": "run_id",
+      "default": "{{job.run_id}}"
+    },
+    {
+      "name": "scenario",
+      "default": "full"
+    },
+    {
+      "name": "schema",
+      "default": "s_60100358"
+    }
+  ]
+}

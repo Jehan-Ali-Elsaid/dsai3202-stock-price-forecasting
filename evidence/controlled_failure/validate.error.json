@@ -1,0 +1,7 @@
+{
+  "error": "QUALITY GATE FAILED: accepted_nonempty, reject_fraction",
+  "failed_utc": "2026-12-03T04:07:53.929906+00:00",
+  "run_id": "751026847144887",
+  "scenario": "quality_test",
+  "stage": "validate"
+}
