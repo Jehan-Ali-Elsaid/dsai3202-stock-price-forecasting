@@ -8,13 +8,24 @@
 # MAGIC Inspection of a failed test compares complete baseline Silver and feature rows, which can take minutes.
 
 # COMMAND ----------
+
 # MAGIC %run ./00_common
 
 # COMMAND ----------
+
 for name, default in WORKFLOW_PARAMETERS:
     dbutils.widgets.text(name, default)
 print("Set run_id and scenario in the widget bar, then run the next cell.")
 
 # COMMAND ----------
+
 c = stock_config(dbutils)
 INSPECTION = inspect_stock_run(spark, dbutils, c)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC
+
+# COMMAND ----------
+

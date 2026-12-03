@@ -6,6 +6,7 @@
 # MAGIC Historical outputs from the earlier stock pipeline remain untouched.
 
 # COMMAND ----------
+
 import hashlib
 import io
 import json
@@ -124,6 +125,7 @@ def write_json(utils, path, document):
         ) + "\n",
         overwrite=False
     )
+
 def inventory(utils, root):
     """Small recursive listing. This hashes metadata, not file contents."""
     prefix = root.rstrip("/") + "/"
@@ -835,4 +837,5 @@ def inspect_stock_run(spark_session, utils, c):
 
 
 # COMMAND ----------
+
 print("Stock workflow definitions loaded. Processing starts only in a task notebook.")
