@@ -182,16 +182,141 @@ I adapted Lab 3 for ADLS ingestion, Lab 4 for parameterized Copy and year-partit
 
 Cleanup consists of turning Data flow debug off, leaving any schedule stopped, terminating unneeded Databricks compute and deallocating the VM after saving evidence. Existing sources and results are retained for grading. I verified `tr_daily_stocks` is **Stopped** and attached to `pl_transform_stocks`. The new stock-lake Databricks handoff and publication remain unverified. The instructor needs repository access and authorized Azure access to the recorded paths. The final documentation commit must be identified after these files are committed; this revision does not invent a submitted commit.
 
-The successful three-task workflow, run 152883097264826, processed 34,646,258 records. It accepted 33,446,410 and quarantined 1,199,848, a rejection rate of 3.46%, below the configured 10% threshold. Validation found no invalid accepted records or duplicate ticker/date keys. Silver and feature outputs were published and registered in Unity Catalog.
+## Lab 6 — Stock Pipeline and Quality Gate
 
-### Records by year
+The stock forecasting pipeline runs as three dependent Databricks
+tasks: `prepare → validate → publish`.
 
-![Accepted stock records by year](evidence/rows_per_year.svg)
+- **Prepare:** retains the input, applies stock-cleaning rules, and
+  saves provisional accepted records, rejected records and a profile.
+- **Validate:** checks schema, row accounting, stock rules,
+  ticker/date uniqueness and the rejection threshold.
+- **Publish:** requires a passing validation result before publishing
+  Silver data, features, catalog information and completion evidence.
 
-### Closing-price distribution
+Each run uses separate output folders. Publication does not overwrite
+earlier successful runs.
 
-![Closing-price distribution](evidence/close_histogram.svg)
+### Successful baseline
 
+Run `152883097264826` completed all three tasks successfully.
+
+| Measure | Result |
+|---|---:|
+| Input records | 34,646,258 |
+| Accepted records | 33,446,410 |
+| Rejected records | 1,199,848 |
+| Rejection rate | 3.46% |
+| Maximum permitted rejection rate | 10% |
+| Invalid accepted records | 0 |
+| Duplicate ticker/date keys | 0 |
+| Published Silver Delta version | 0 |
+
+Row accounting balanced:
+
+34,646,258 input = 33,446,410 accepted + 1,199,848 rejected.
+
+The pipeline registered the following tables in
+`dsai3202_databricks.s_60100358`:
+
+- `stock_silver_v3_152883097264826`
+- `stock_features_v2_run_152883097264826`
+
+Evidence:
+[Quality gate](evidence/lab6/success/152883097264826/gate.json) |
+[Publication report](evidence/lab6/success/152883097264826/success.json)
+
+### Safe rerun and full-content comparison
+
+Run `989130194284943` reused the baseline's retained input and
+recomputed the cleaned data and features into new output folders.
+
+The comparison used `exceptAll` in both directions across every
+output column. This checks complete row values and duplicate
+multiplicity; matching row counts alone would not prove equivalence.
+
+| Comparison | Result |
+|---|---|
+| Same input version | Passed |
+| Same Silver content | Passed |
+| Same feature content | Passed |
+
+The inspector reported:
+
+> SAME CONTENT: complete Silver and feature rows compared in both directions.
+
+The rerun has its own output version and paths, while retaining
+equivalent Silver and feature content.
+
+Evidence:
+[Full-content comparison](evidence/lab6/comparison/989130194284943/comparison.json)
+
+### Controlled bad-input test
+
+Run `751026847144887` used a separate synthetic stock fixture with
+four deliberately invalid records:
+
+- Missing Close.
+- Inconsistent OHLC prices.
+- Missing ticker.
+- Negative volume.
+
+The test produced 4 input records, 0 accepted records and 4 rejected
+records.
+
+| Task | Observed result |
+|---|---|
+| Prepare | Succeeded |
+| Validate | Failed as intended |
+| Publish | Skipped |
+
+Validation stopped the workflow because:
+
+- `accepted_nonempty` failed: no valid records remained.
+- `reject_fraction` failed: the rejection rate was 100%, exceeding
+  the configured 10% threshold.
+
+The failed job status is the expected outcome of this experiment.
+It demonstrates that invalid input cannot proceed to publication.
+
+### Verification that the baseline remained unchanged
+
+After the controlled failure, the inspection notebook verified:
+
+- No test Silver data, features, catalog or success marker existed.
+- The baseline's recorded publication state and Delta version
+  remained unchanged.
+- Baseline Silver content matched its retained accepted candidate.
+- Baseline features matched features recomputed from that candidate.
+
+The inspector reported:
+
+> BLOCKED SAFELY: no test publication; baseline metadata/version and complete output contents verified.
+
+Provisional test records and failure reports remain available as
+evidence; they are not published modeling outputs.
+
+Evidence:
+[Failed quality gate](evidence/lab6/controlled_failure/751026847144887/gate.json)
+
+### Reproducibility
+
+All three experiments recorded the same code version:
+
+`768181948c44f6eb194685bc07f60c53a2259578`
+
+The successful runs recorded:
+
+- Spark: 4.1.0
+- Python: 3.12.3
+- Matplotlib: 3.10.0
+- Storage account: `stockforcasting60100358`
+
+The workflow demonstrates successful publication, repeatable output
+content and safe rejection of invalid input. Passing these checks
+does not establish economic validity or eliminate modeling risks;
+those require the accompanying EDA, feature-availability review and
+temporal evaluation.
 
 ## AI use
 
