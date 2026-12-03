@@ -75,7 +75,9 @@ The data flow is **sourceStocks -> deriveYear -> deriveFolder -> selectStockColu
 
 For a fresh output location, I published the configuration and used **Add trigger -> Trigger now**, then checked the activity in Monitor. The full triggered run reads the complete source; preview row limits do not define its population. Repeating the Copy with `run-02` demonstrates parameterized routing, not idempotence. The current transformation has not demonstrated an automatic safe rerun; existing output must be inspected before another write to the same prefix.
 
-Detailed current settings, fixed-window evidence-export commands and the remaining Databricks migration steps are in [docs/SETUP.md](docs/SETUP.md). The repository's existing `azure/adf/*.json` describes the earlier guarded conversion, so the new portal configuration must be exported separately. The earlier [ADF export](evidence/azure/adf.pipeline.export.json), [Databricks job export](evidence/azure/databricks-job.yaml), [historical setup](docs/SETUP_HISTORICAL.md), [pipeline source](phase1_pipeline.py), [project contract](project.json) and [dependencies](requirements-local.txt) reproduce the historical implementation. The pipeline source used for its verified runs was commit `33458028d49b505c4108a4a4ced12790ca884695`.
+Detailed current settings, fixed-window evidence-export commands and the remaining Databricks migration steps are in [docs/SETUP.md](docs/SETUP.md). The repository's existing `azure/adf/*.json` describes the earlier guarded conversion, and is retained as historical configuration. I subsequently exported the new stock-factory definitions and run records on the VM; those native files still need to be committed. The earlier [ADF export](evidence/azure/adf.pipeline.export.json), [Databricks job export](evidence/azure/databricks-job.yaml), [historical setup](docs/SETUP_HISTORICAL.md), [pipeline source](phase1_pipeline.py), [project contract](project.json) and [dependencies](requirements-local.txt) reproduce the historical implementation. The pipeline source used for its verified runs was commit `33458028d49b505c4108a4a4ced12790ca884695`.
+
+The VM exports are stored under `evidence/azure/stock-factory-exports/` (eight definitions, including `trigger.json`) and `evidence/azure/stock-runs/<run-id>/` (`run.json` and `activities.json` for each of the four runs). These are confirmed saved on the VM, but their complete native contents must be added to GitHub; this documentation package does not reconstruct Azure definitions from summaries.
 
 Stock-lake Databricks access, a verified handoff for the new partitioned input, updated job parameters and new full/reuse/failure evidence remain to be completed. The single-file historical handoff cannot simply be relabelled as verification of a directory of new files.
 
@@ -87,10 +89,10 @@ Stock-lake Databricks access, a verified handoff for the new partitioned input, 
 | --- | --- | --- |
 | Copy to `run-01` | `d60ca1ce-451f-41d2-883d-8d3a8eb534fb` | 34,646,258 rows read/copied; one file; 320 seconds |
 | Repeated Copy to `run-01` | `dd3fcb62-0636-4d36-98e0-c6fe1d766773` | Same row count and file size reported; 300 seconds. This was initially mislabelled `run-02`, then corrected after inspecting the parameters |
-| Actual Copy to `run-02` | `5ee0b101-38df-40f8-b2fe-04a65931065d` | Success and separate folder confirmed; its detailed activity metrics have not yet been supplied |
+| Actual Copy to `run-02` | `5ee0b101-38df-40f8-b2fe-04a65931065d` | **Succeeded; 34,646,258 rows read and copied**; parameters confirm `target_folder=stock_phase1/copy_trials/run-02` |
 | Full partitioned transformation | `a7ad42d5-00a4-4b01-9d6a-674e2f20a7f2` | **34,646,258 source rows = 34,646,258 sink rows**; 1,860,151,566 Parquet bytes written |
 
-The [current-run summary](evidence/reported/2026-11-28/stock-pipeline-summary.json) transcribes the supplied activity outputs and corrected run IDs. These summaries are distinguished from direct Azure exports in [the provenance note](evidence/reported/2026-11-28/provenance.json). The Copy outputs reported `VerificationResult=NotVerified`; matching row counts do not establish cell-by-cell equality. The data flow's 27 Spark processing partitions are separate from its 63 year folders. `Purview: NotReported` is consistent with using equivalent metadata under the brief rather than claiming Purview integration.
+The [current-run summary](evidence/reported/2026-11-28/stock-pipeline-summary.json) transcribes the supplied activity outputs and corrected run IDs. These summaries are distinguished from direct Azure exports in [the provenance note](evidence/reported/2026-11-28/provenance.json). The Copy outputs reported `VerificationResult=NotVerified`; matching row counts do not establish cell-by-cell equality. The current run-02 monitoring output confirms its row counts and destination; its duration and byte metrics are not inferred from a different run. The data flow's 27 Spark processing partitions are separate from its 63 year folders. `Purview: NotReported` is consistent with using equivalent metadata under the brief rather than claiming Purview integration.
 
 ### Readback and layout measurements
 
@@ -164,7 +166,7 @@ The historical job published `features_v1` at the catalog's recorded path. It us
 | `previous_range_fraction` | Double | Previous accepted `(High - Low) / Close` | After the earlier session closes |
 | `log_previous_volume` | Double | `log(1 + previous accepted Volume)` | After the earlier session closes |
 
-Current Close is the label. Same-day High, Low, total Volume, Dividends and Stock Splits are excluded from predictors because their prediction-time availability is not established. Initial lag features each had 9,311 missing values; the five-observation mean had 46,515. Earlier accepted rows may skip holidays, missing records or quarantined observations. Model/baseline comparisons must handle these gaps consistently. Historical adjustments, currencies, exchanges and ticker reuse require further review to prevent leakage or misleading cross-ticker interpretation.
+Current Close is the label. Same-day High, Low, total Volume, Dividends and Stock Splits are excluded from predictors because their prediction-time availability is not established. The previous-close, previous-range and log-previous-volume features each had 9,311 missing values; the five-observation mean had 46,515. Earlier accepted rows may skip holidays, missing records or quarantined observations. Model/baseline comparisons must handle these gaps consistently. Historical adjustments, currencies, exchanges and ticker reuse require further review to prevent leakage or misleading cross-ticker interpretation.
 
 ## Resource use and contributions
 
@@ -178,7 +180,7 @@ I, Jehan Ali Elsaid, configured and ran the Azure resources, checked source hash
 
 I adapted Lab 3 for ADLS ingestion, Lab 4 for parameterized Copy and year-partitioned ADF processing, Lab 5 for cleaning/Delta, Lab 6 for prepare/validate/publish and controlled failure, and Lab 7 for versioned features. The stock schema, ticker/date key, OHLC rules and point-in-time features replace the labs' review-specific fields and logic. The supplied guides are exported as [lab-5-student.txt](references/labs/lab-5-student.txt) and [lab-6-student.txt](references/labs/lab-6-student.txt), with [source filenames and adaptations](references/labs/README.md). These are repository-relative files rather than private ChatGPT links.
 
-Cleanup consists of turning Data flow debug off, leaving any schedule stopped, terminating unneeded Databricks compute and deallocating the VM after saving evidence. Existing sources and results are retained for grading. Completion of a stopped schedule and the new stock-lake Databricks handoff is not evidenced yet. The instructor needs repository access and authorized Azure access to the recorded paths. The final documentation commit must be identified after these files are committed; this revision does not invent a submitted commit.
+Cleanup consists of turning Data flow debug off, leaving any schedule stopped, terminating unneeded Databricks compute and deallocating the VM after saving evidence. Existing sources and results are retained for grading. I verified `tr_daily_stocks` is **Stopped** and attached to `pl_transform_stocks`. The new stock-lake Databricks handoff and publication remain unverified. The instructor needs repository access and authorized Azure access to the recorded paths. The final documentation commit must be identified after these files are committed; this revision does not invent a submitted commit.
 
 ## AI use
 
@@ -198,4 +200,3 @@ I used **ChatGPT/Codex** and **Databricks Genie Code**. The following entries di
 | ChatGPT/Codex | Rewrite the README after feedback | Report-style text, guide exports, plots and evidence explanations | Supplied actual results and corrections; this update keeps source provenance separate from unverified economic validity and pending migration |
 
 AI assistance did not establish the publisher's adjustment policy or validate the extreme prices economically. No positive-extreme exclusion policy or new stock-lake Databricks result is claimed in this revision.
-
