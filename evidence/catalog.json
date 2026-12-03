@@ -1,0 +1,220 @@
+{
+  "code_version": "768181948c44f6eb194685bc07f60c53a2259578",
+  "contract_sha256": "0443043c39392b1213103a34277b777b2eb5adb471777c18557a6cd55ba99bbf",
+  "dataset": "stock_daily",
+  "economic_validity_verified": false,
+  "feature_label": "label",
+  "feature_schema": {
+    "fields": [
+      {
+        "metadata": {},
+        "name": "ticker",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "metadata": {},
+        "name": "date",
+        "nullable": true,
+        "type": "date"
+      },
+      {
+        "metadata": {},
+        "name": "open_price",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "previous_close",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "mean_close_previous_5",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "previous_range_fraction",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "log_previous_volume",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "label",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "trade_year",
+        "nullable": true,
+        "type": "integer"
+      }
+    ],
+    "type": "struct"
+  },
+  "features": [
+    {
+      "available_at": "After this session opens, before its close.",
+      "definition": "Current trading session opening price; also the baseline prediction.",
+      "justification": "Sets the current price level and a directly comparable Open-only baseline.",
+      "name": "open_price",
+      "source": [
+        "open"
+      ],
+      "type": "double"
+    },
+    {
+      "available_at": "After that earlier session closes.",
+      "definition": "Previous accepted close for the same ticker.",
+      "justification": "Captures the latest earlier accepted price level without using the current label.",
+      "name": "previous_close",
+      "source": [
+        "close"
+      ],
+      "type": "double"
+    },
+    {
+      "available_at": "After the five earlier sessions close.",
+      "definition": "Mean of exactly five strictly earlier accepted closes; otherwise null.",
+      "justification": "Summarizes recent price level across five earlier accepted sessions.",
+      "name": "mean_close_previous_5",
+      "source": [
+        "close"
+      ],
+      "type": "double"
+    },
+    {
+      "available_at": "After that earlier session closes.",
+      "definition": "Previous accepted session (High - Low) / Close.",
+      "justification": "Measures earlier intraday range relative to its closing price.",
+      "name": "previous_range_fraction",
+      "source": [
+        "high",
+        "low",
+        "close"
+      ],
+      "type": "double"
+    },
+    {
+      "available_at": "After that earlier session closes.",
+      "definition": "log(1 + previous accepted Volume); null for unavailable volume.",
+      "justification": "Compresses the scale of earlier trading volume while retaining missingness.",
+      "name": "log_previous_volume",
+      "source": [
+        "volume"
+      ],
+      "type": "double"
+    }
+  ],
+  "input_version": "b41ac75574e163a41c324a0cccd4fe49edb5192bfa4c52b4d52f22992b2699ea",
+  "key": [
+    "ticker",
+    "date"
+  ],
+  "output_version": "50f400a9b5b93a836e3994b0bcd701a0bb90aa3bbf7161adf6d44d3697e7775c",
+  "outputs": {
+    "features": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/features_v2",
+    "rejected": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/rejected",
+    "silver": "abfss://processed@stockforcasting60100358.dfs.core.windows.net/stock_phase1/workflow_v3/full/runs/152883097264826/silver"
+  },
+  "plots": {
+    "close_histogram": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/plots/close_histogram.svg",
+    "rows_per_year": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/plots/rows_per_year.svg"
+  },
+  "risks": [
+    "Price currency/adjustment policy and ticker continuity require review.",
+    "Only earlier accepted sessions enter lagged features; calendar sessions may be missing.",
+    "Use temporal evaluation and train-only learned preprocessing.",
+    "Final-date cutoff is precautionary; source extraction time is unverified."
+  ],
+  "row_counts": {
+    "accepted": 33446410,
+    "input": 34646258,
+    "rejected": 1199848
+  },
+  "run_id": "152883097264826",
+  "schema": {
+    "fields": [
+      {
+        "metadata": {},
+        "name": "date",
+        "nullable": true,
+        "type": "date"
+      },
+      {
+        "metadata": {},
+        "name": "ticker",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "metadata": {},
+        "name": "open",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "high",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "low",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "close",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "volume",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "dividends",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "stock_splits",
+        "nullable": true,
+        "type": "double"
+      },
+      {
+        "metadata": {},
+        "name": "trade_year",
+        "nullable": true,
+        "type": "integer"
+      }
+    ],
+    "type": "struct"
+  },
+  "silver_delta_version": 0,
+  "source_receipt": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/input.json",
+  "tables": {
+    "stock_features_v2_run_152883097264826": "`dsai3202_databricks`.`s_60100358`.`stock_features_v2_run_152883097264826`",
+    "stock_silver_v3_152883097264826": "`dsai3202_databricks`.`s_60100358`.`stock_silver_v3_152883097264826`"
+  },
+  "target": "close",
+  "workflow_revision": "stock-workflow-v3-2026-12-03"
+}

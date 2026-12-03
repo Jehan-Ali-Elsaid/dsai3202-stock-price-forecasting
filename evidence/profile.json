@@ -1,0 +1,276 @@
+{
+  "population": "all retained input records; no sample",
+  "rows_by_year": [
+    {
+      "count": 7497,
+      "trade_year": 1962
+    },
+    {
+      "count": 7530,
+      "trade_year": 1963
+    },
+    {
+      "count": 7590,
+      "trade_year": 1964
+    },
+    {
+      "count": 7560,
+      "trade_year": 1965
+    },
+    {
+      "count": 7685,
+      "trade_year": 1966
+    },
+    {
+      "count": 7781,
+      "trade_year": 1967
+    },
+    {
+      "count": 7006,
+      "trade_year": 1968
+    },
+    {
+      "count": 7750,
+      "trade_year": 1969
+    },
+    {
+      "count": 7874,
+      "trade_year": 1970
+    },
+    {
+      "count": 7843,
+      "trade_year": 1971
+    },
+    {
+      "count": 10886,
+      "trade_year": 1972
+    },
+    {
+      "count": 39128,
+      "trade_year": 1973
+    },
+    {
+      "count": 45225,
+      "trade_year": 1974
+    },
+    {
+      "count": 45925,
+      "trade_year": 1975
+    },
+    {
+      "count": 46931,
+      "trade_year": 1976
+    },
+    {
+      "count": 47727,
+      "trade_year": 1977
+    },
+    {
+      "count": 48525,
+      "trade_year": 1978
+    },
+    {
+      "count": 49748,
+      "trade_year": 1979
+    },
+    {
+      "count": 106425,
+      "trade_year": 1980
+    },
+    {
+      "count": 127296,
+      "trade_year": 1981
+    },
+    {
+      "count": 136207,
+      "trade_year": 1982
+    },
+    {
+      "count": 143116,
+      "trade_year": 1983
+    },
+    {
+      "count": 155024,
+      "trade_year": 1984
+    },
+    {
+      "count": 162652,
+      "trade_year": 1985
+    },
+    {
+      "count": 175405,
+      "trade_year": 1986
+    },
+    {
+      "count": 194889,
+      "trade_year": 1987
+    },
+    {
+      "count": 208206,
+      "trade_year": 1988
+    },
+    {
+      "count": 217735,
+      "trade_year": 1989
+    },
+    {
+      "count": 228799,
+      "trade_year": 1990
+    },
+    {
+      "count": 238109,
+      "trade_year": 1991
+    },
+    {
+      "count": 262690,
+      "trade_year": 1992
+    },
+    {
+      "count": 290374,
+      "trade_year": 1993
+    },
+    {
+      "count": 331148,
+      "trade_year": 1994
+    },
+    {
+      "count": 364907,
+      "trade_year": 1995
+    },
+    {
+      "count": 399063,
+      "trade_year": 1996
+    },
+    {
+      "count": 429829,
+      "trade_year": 1997
+    },
+    {
+      "count": 462489,
+      "trade_year": 1998
+    },
+    {
+      "count": 505348,
+      "trade_year": 1999
+    },
+    {
+      "count": 547289,
+      "trade_year": 2000
+    },
+    {
+      "count": 564557,
+      "trade_year": 2001
+    },
+    {
+      "count": 602297,
+      "trade_year": 2002
+    },
+    {
+      "count": 632263,
+      "trade_year": 2003
+    },
+    {
+      "count": 674811,
+      "trade_year": 2004
+    },
+    {
+      "count": 710987,
+      "trade_year": 2005
+    },
+    {
+      "count": 747680,
+      "trade_year": 2006
+    },
+    {
+      "count": 800888,
+      "trade_year": 2007
+    },
+    {
+      "count": 854822,
+      "trade_year": 2008
+    },
+    {
+      "count": 889701,
+      "trade_year": 2009
+    },
+    {
+      "count": 957151,
+      "trade_year": 2010
+    },
+    {
+      "count": 1011751,
+      "trade_year": 2011
+    },
+    {
+      "count": 1055376,
+      "trade_year": 2012
+    },
+    {
+      "count": 1133426,
+      "trade_year": 2013
+    },
+    {
+      "count": 1201191,
+      "trade_year": 2014
+    },
+    {
+      "count": 1267156,
+      "trade_year": 2015
+    },
+    {
+      "count": 1316689,
+      "trade_year": 2016
+    },
+    {
+      "count": 1374638,
+      "trade_year": 2017
+    },
+    {
+      "count": 1466976,
+      "trade_year": 2018
+    },
+    {
+      "count": 1559858,
+      "trade_year": 2019
+    },
+    {
+      "count": 1669620,
+      "trade_year": 2020
+    },
+    {
+      "count": 1892499,
+      "trade_year": 2021
+    },
+    {
+      "count": 2081575,
+      "trade_year": 2022
+    },
+    {
+      "count": 2161042,
+      "trade_year": 2023
+    },
+    {
+      "count": 1922093,
+      "trade_year": 2024
+    }
+  ],
+  "sampled": false,
+  "summary": {
+    "finite_close_rows": 34646152,
+    "first_date": "1962-01-02",
+    "last_date": "2024-11-04",
+    "maximum_finite_close": 1.5072897744279783e+28,
+    "minimum_finite_close": -8.210044423351318e+25,
+    "missing_Close": 106,
+    "missing_Date": 0,
+    "missing_Dividends": 0,
+    "missing_High": 109,
+    "missing_Low": 109,
+    "missing_Open": 109,
+    "missing_Stock_Splits": 0,
+    "missing_Ticker": 0,
+    "missing_Volume": 0,
+    "rows": 34646258,
+    "tickers": 9315
+  }
+}

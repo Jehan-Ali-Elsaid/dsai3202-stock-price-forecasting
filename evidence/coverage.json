@@ -1,0 +1,383 @@
+{
+  "population": "All retained raw input and all accepted Silver records; no sample",
+  "rows_by_year": [
+    {
+      "after": 2016,
+      "before": 7497,
+      "retained_pct": 26.8908,
+      "trade_year": 1962
+    },
+    {
+      "after": 2015,
+      "before": 7530,
+      "retained_pct": 26.7596,
+      "trade_year": 1963
+    },
+    {
+      "after": 2024,
+      "before": 7590,
+      "retained_pct": 26.6667,
+      "trade_year": 1964
+    },
+    {
+      "after": 2017,
+      "before": 7560,
+      "retained_pct": 26.6799,
+      "trade_year": 1965
+    },
+    {
+      "after": 2016,
+      "before": 7685,
+      "retained_pct": 26.2329,
+      "trade_year": 1966
+    },
+    {
+      "after": 2009,
+      "before": 7781,
+      "retained_pct": 25.8193,
+      "trade_year": 1967
+    },
+    {
+      "after": 1808,
+      "before": 7006,
+      "retained_pct": 25.8065,
+      "trade_year": 1968
+    },
+    {
+      "after": 2001,
+      "before": 7750,
+      "retained_pct": 25.8194,
+      "trade_year": 1969
+    },
+    {
+      "after": 6603,
+      "before": 7874,
+      "retained_pct": 83.8583,
+      "trade_year": 1970
+    },
+    {
+      "after": 6578,
+      "before": 7843,
+      "retained_pct": 83.871,
+      "trade_year": 1971
+    },
+    {
+      "after": 9616,
+      "before": 10886,
+      "retained_pct": 88.3336,
+      "trade_year": 1972
+    },
+    {
+      "after": 20664,
+      "before": 39128,
+      "retained_pct": 52.8113,
+      "trade_year": 1973
+    },
+    {
+      "after": 22786,
+      "before": 45225,
+      "retained_pct": 50.3836,
+      "trade_year": 1974
+    },
+    {
+      "after": 22506,
+      "before": 45925,
+      "retained_pct": 49.006,
+      "trade_year": 1975
+    },
+    {
+      "after": 22104,
+      "before": 46931,
+      "retained_pct": 47.0989,
+      "trade_year": 1976
+    },
+    {
+      "after": 24166,
+      "before": 47727,
+      "retained_pct": 50.6338,
+      "trade_year": 1977
+    },
+    {
+      "after": 24626,
+      "before": 48525,
+      "retained_pct": 50.7491,
+      "trade_year": 1978
+    },
+    {
+      "after": 24704,
+      "before": 49748,
+      "retained_pct": 49.6583,
+      "trade_year": 1979
+    },
+    {
+      "after": 34917,
+      "before": 106425,
+      "retained_pct": 32.809,
+      "trade_year": 1980
+    },
+    {
+      "after": 39302,
+      "before": 127296,
+      "retained_pct": 30.8745,
+      "trade_year": 1981
+    },
+    {
+      "after": 47261,
+      "before": 136207,
+      "retained_pct": 34.6979,
+      "trade_year": 1982
+    },
+    {
+      "after": 50726,
+      "before": 143116,
+      "retained_pct": 35.444,
+      "trade_year": 1983
+    },
+    {
+      "after": 64043,
+      "before": 155024,
+      "retained_pct": 41.3117,
+      "trade_year": 1984
+    },
+    {
+      "after": 81493,
+      "before": 162652,
+      "retained_pct": 50.1027,
+      "trade_year": 1985
+    },
+    {
+      "after": 90965,
+      "before": 175405,
+      "retained_pct": 51.86,
+      "trade_year": 1986
+    },
+    {
+      "after": 104653,
+      "before": 194889,
+      "retained_pct": 53.6988,
+      "trade_year": 1987
+    },
+    {
+      "after": 141137,
+      "before": 208206,
+      "retained_pct": 67.7872,
+      "trade_year": 1988
+    },
+    {
+      "after": 149394,
+      "before": 217735,
+      "retained_pct": 68.6128,
+      "trade_year": 1989
+    },
+    {
+      "after": 191200,
+      "before": 228799,
+      "retained_pct": 83.5668,
+      "trade_year": 1990
+    },
+    {
+      "after": 211320,
+      "before": 238109,
+      "retained_pct": 88.7493,
+      "trade_year": 1991
+    },
+    {
+      "after": 257700,
+      "before": 262690,
+      "retained_pct": 98.1004,
+      "trade_year": 1992
+    },
+    {
+      "after": 289539,
+      "before": 290374,
+      "retained_pct": 99.7124,
+      "trade_year": 1993
+    },
+    {
+      "after": 329983,
+      "before": 331148,
+      "retained_pct": 99.6482,
+      "trade_year": 1994
+    },
+    {
+      "after": 363502,
+      "before": 364907,
+      "retained_pct": 99.615,
+      "trade_year": 1995
+    },
+    {
+      "after": 397560,
+      "before": 399063,
+      "retained_pct": 99.6234,
+      "trade_year": 1996
+    },
+    {
+      "after": 428723,
+      "before": 429829,
+      "retained_pct": 99.7427,
+      "trade_year": 1997
+    },
+    {
+      "after": 461475,
+      "before": 462489,
+      "retained_pct": 99.7808,
+      "trade_year": 1998
+    },
+    {
+      "after": 504317,
+      "before": 505348,
+      "retained_pct": 99.796,
+      "trade_year": 1999
+    },
+    {
+      "after": 546237,
+      "before": 547289,
+      "retained_pct": 99.8078,
+      "trade_year": 2000
+    },
+    {
+      "after": 563851,
+      "before": 564557,
+      "retained_pct": 99.8749,
+      "trade_year": 2001
+    },
+    {
+      "after": 601675,
+      "before": 602297,
+      "retained_pct": 99.8967,
+      "trade_year": 2002
+    },
+    {
+      "after": 631402,
+      "before": 632263,
+      "retained_pct": 99.8638,
+      "trade_year": 2003
+    },
+    {
+      "after": 673379,
+      "before": 674811,
+      "retained_pct": 99.7878,
+      "trade_year": 2004
+    },
+    {
+      "after": 709438,
+      "before": 710987,
+      "retained_pct": 99.7821,
+      "trade_year": 2005
+    },
+    {
+      "after": 745836,
+      "before": 747680,
+      "retained_pct": 99.7534,
+      "trade_year": 2006
+    },
+    {
+      "after": 799008,
+      "before": 800888,
+      "retained_pct": 99.7653,
+      "trade_year": 2007
+    },
+    {
+      "after": 852793,
+      "before": 854822,
+      "retained_pct": 99.7626,
+      "trade_year": 2008
+    },
+    {
+      "after": 887334,
+      "before": 889701,
+      "retained_pct": 99.734,
+      "trade_year": 2009
+    },
+    {
+      "after": 952744,
+      "before": 957151,
+      "retained_pct": 99.5396,
+      "trade_year": 2010
+    },
+    {
+      "after": 1006939,
+      "before": 1011751,
+      "retained_pct": 99.5244,
+      "trade_year": 2011
+    },
+    {
+      "after": 1049762,
+      "before": 1055376,
+      "retained_pct": 99.4681,
+      "trade_year": 2012
+    },
+    {
+      "after": 1127783,
+      "before": 1133426,
+      "retained_pct": 99.5021,
+      "trade_year": 2013
+    },
+    {
+      "after": 1195602,
+      "before": 1201191,
+      "retained_pct": 99.5347,
+      "trade_year": 2014
+    },
+    {
+      "after": 1262034,
+      "before": 1267156,
+      "retained_pct": 99.5958,
+      "trade_year": 2015
+    },
+    {
+      "after": 1311690,
+      "before": 1316689,
+      "retained_pct": 99.6203,
+      "trade_year": 2016
+    },
+    {
+      "after": 1368361,
+      "before": 1374638,
+      "retained_pct": 99.5434,
+      "trade_year": 2017
+    },
+    {
+      "after": 1460881,
+      "before": 1466976,
+      "retained_pct": 99.5845,
+      "trade_year": 2018
+    },
+    {
+      "after": 1552663,
+      "before": 1559858,
+      "retained_pct": 99.5387,
+      "trade_year": 2019
+    },
+    {
+      "after": 1662204,
+      "before": 1669620,
+      "retained_pct": 99.5558,
+      "trade_year": 2020
+    },
+    {
+      "after": 1887032,
+      "before": 1892499,
+      "retained_pct": 99.7111,
+      "trade_year": 2021
+    },
+    {
+      "after": 2081522,
+      "before": 2081575,
+      "retained_pct": 99.9975,
+      "trade_year": 2022
+    },
+    {
+      "after": 2160906,
+      "before": 2161042,
+      "retained_pct": 99.9937,
+      "trade_year": 2023
+    },
+    {
+      "after": 1915865,
+      "before": 1922093,
+      "retained_pct": 99.676,
+      "trade_year": 2024
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+RUN: 152883097264826 SCENARIO: full
+{
+  "checked_utc": "2026-12-03T03:17:19.898830+00:00",
+  "contract_sha256": "0443043c39392b1213103a34277b777b2eb5adb471777c18557a6cd55ba99bbf",
+  "failed_rules": [],
+  "input_version": "b41ac75574e163a41c324a0cccd4fe49edb5192bfa4c52b4d52f22992b2699ea",
+  "passed": true,
+  "row_counts": {
+    "accepted": 33446410,
+    "input": 34646258,
+    "rejected": 1199848
+  },
+  "rules": [
+    {
+      "detail": [],
+      "passed": true,
+      "policy": "fail",
+      "rule": "schema"
+    },
+    {
+      "detail": {
+        "accepted": 33446410,
+        "input": 34646258,
+        "rejected": 1199848
+      },
+      "passed": true,
+      "policy": "fail",
+      "rule": "input_count"
+    },
+    {
+      "detail": {
+        "accepted": 33446410,
+        "input": 34646258,
+        "rejected": 1199848
+      },
+      "passed": true,
+      "policy": "fail",
+      "rule": "row_accounting"
+    },
+    {
+      "detail": {
+        "accepted": 33446410
+      },
+      "passed": true,
+      "policy": "fail",
+      "rule": "accepted_nonempty"
+    },
+    {
+      "detail": {
+        "fraction": 0.03463138789764828,
+        "maximum": 0.1
+      },
+      "passed": true,
+      "policy": "quarantine",
+      "rule": "reject_fraction"
+    },
+    {
+      "detail": {
+        "invalid_rows": 0
+      },
+      "passed": true,
+      "policy": "fail",
+      "rule": "accepted_stock_rules"
+    },
+    {
+      "detail": {
+        "duplicate_keys": 0
+      },
+      "passed": true,
+      "policy": "fail",
+      "rule": "unique_ticker_date"
+    },
+    {
+      "detail": {
+        "dividends": 0,
+        "stock_splits": 0,
+        "volume": 0
+      },
+      "passed": true,
+      "policy": "warn",
+      "rule": "missing_optional_values"
+    },
+    {
+      "detail": {
+        "incomplete_session": 6174,
+        "inconsistent_ohlc": 1416,
+        "invalid_stock_splits": 3,
+        "missing_open": 109,
+        "nonpositive_price": 1192146
+      },
+      "passed": true,
+      "policy": "fail",
+      "rule": "reject_reason_accounting"
+    }
+  ],
+  "run_id": "152883097264826",
+  "scenario": "full",
+  "validate_seconds": 11.74
+}
+{
+  "candidate_path": "abfss://processed@stockforcasting60100358.dfs.core.windows.net/stock_phase1/workflow_v3/full/runs/152883097264826/candidate",
+  "catalog_path": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/catalog.json",
+  "code_version": "768181948c44f6eb194685bc07f60c53a2259578",
+  "comparison": {
+    "baseline_run": "",
+    "checked": false,
+    "run_id": "152883097264826"
+  },
+  "completed_utc": "2026-12-03T03:20:58.020837+00:00",
+  "contract_sha256": "0443043c39392b1213103a34277b777b2eb5adb471777c18557a6cd55ba99bbf",
+  "environment": {
+    "matplotlib": "3.10.0",
+    "python": "3.12.3",
+    "spark": "4.1.0"
+  },
+  "feature_inventory_sha256": "2ebb576f41eb59d9b468159903f0f7f26be4a4892d544ce77601162e9c6666e3",
+  "features_path": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/features_v2",
+  "input_version": "b41ac75574e163a41c324a0cccd4fe49edb5192bfa4c52b4d52f22992b2699ea",
+  "output_version": "50f400a9b5b93a836e3994b0bcd701a0bb90aa3bbf7161adf6d44d3697e7775c",
+  "pipeline_elapsed_seconds": 537.791,
+  "plots": {
+    "close_histogram": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/plots/close_histogram.svg",
+    "rows_per_year": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/plots/rows_per_year.svg"
+  },
+  "publish_seconds": 195.182,
+  "rejected_path": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/rejected",
+  "row_counts": {
+    "accepted": 33446410,
+    "input": 34646258,
+    "rejected": 1199848
+  },
+  "run_id": "152883097264826",
+  "scenario": "full",
+  "silver_delta_version": 0,
+  "silver_path": "abfss://processed@stockforcasting60100358.dfs.core.windows.net/stock_phase1/workflow_v3/full/runs/152883097264826/silver",
+  "status": "published",
+  "tables": {
+    "stock_features_v2_run_152883097264826": "`dsai3202_databricks`.`s_60100358`.`stock_features_v2_run_152883097264826`",
+    "stock_silver_v3_152883097264826": "`dsai3202_databricks`.`s_60100358`.`stock_silver_v3_152883097264826`"
+  },
+  "workflow_revision": "stock-workflow-v3-2026-12-03"
+}

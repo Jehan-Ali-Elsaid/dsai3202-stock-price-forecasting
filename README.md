@@ -182,6 +182,17 @@ I adapted Lab 3 for ADLS ingestion, Lab 4 for parameterized Copy and year-partit
 
 Cleanup consists of turning Data flow debug off, leaving any schedule stopped, terminating unneeded Databricks compute and deallocating the VM after saving evidence. Existing sources and results are retained for grading. I verified `tr_daily_stocks` is **Stopped** and attached to `pl_transform_stocks`. The new stock-lake Databricks handoff and publication remain unverified. The instructor needs repository access and authorized Azure access to the recorded paths. The final documentation commit must be identified after these files are committed; this revision does not invent a submitted commit.
 
+The successful three-task workflow, run 152883097264826, processed 34,646,258 records. It accepted 33,446,410 and quarantined 1,199,848, a rejection rate of 3.46%, below the configured 10% threshold. Validation found no invalid accepted records or duplicate ticker/date keys. Silver and feature outputs were published and registered in Unity Catalog.
+
+### Records by year
+
+![Accepted stock records by year](evidence/rows_per_year.svg)
+
+### Closing-price distribution
+
+![Closing-price distribution](evidence/close_histogram.svg)
+
+
 ## AI use
 
 I used **ChatGPT/Codex** and **Databricks Genie Code**. The following entries distinguish requests and verified responses; [docs/AI_USE.md](docs/AI_USE.md) contains the expanded request-level record, including earlier troubleshooting.

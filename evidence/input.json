@@ -1,0 +1,144 @@
+{
+  "candidate_inventory_sha256": "e02fbd7224e14933025287499d9b2ef0199f86f6c4e4bbe3f4964b3e6b32586d",
+  "candidate_path": "abfss://processed@stockforcasting60100358.dfs.core.windows.net/stock_phase1/workflow_v3/full/runs/152883097264826/candidate",
+  "code_version": "768181948c44f6eb194685bc07f60c53a2259578",
+  "compare_to": "",
+  "contract": {
+    "clean_types": {
+      "close": "double",
+      "date": "date",
+      "dividends": "double",
+      "high": "double",
+      "low": "double",
+      "open": "double",
+      "stock_splits": "double",
+      "ticker": "string",
+      "trade_year": "int",
+      "volume": "double"
+    },
+    "core_function_sha256": "76a4287f97f59e9a9dd4869cc3f5bd40bb419763c407a2fc22e0f5d73f2aac14",
+    "duplicate_policy": "Keep one exact normalized key; reject every conflicting otherwise-valid key.",
+    "feature_version": "features_v2",
+    "features": [
+      {
+        "available_at": "After this session opens, before its close.",
+        "definition": "Current trading session opening price; also the baseline prediction.",
+        "justification": "Sets the current price level and a directly comparable Open-only baseline.",
+        "name": "open_price",
+        "source": [
+          "open"
+        ],
+        "type": "double"
+      },
+      {
+        "available_at": "After that earlier session closes.",
+        "definition": "Previous accepted close for the same ticker.",
+        "justification": "Captures the latest earlier accepted price level without using the current label.",
+        "name": "previous_close",
+        "source": [
+          "close"
+        ],
+        "type": "double"
+      },
+      {
+        "available_at": "After the five earlier sessions close.",
+        "definition": "Mean of exactly five strictly earlier accepted closes; otherwise null.",
+        "justification": "Summarizes recent price level across five earlier accepted sessions.",
+        "name": "mean_close_previous_5",
+        "source": [
+          "close"
+        ],
+        "type": "double"
+      },
+      {
+        "available_at": "After that earlier session closes.",
+        "definition": "Previous accepted session (High - Low) / Close.",
+        "justification": "Measures earlier intraday range relative to its closing price.",
+        "name": "previous_range_fraction",
+        "source": [
+          "high",
+          "low",
+          "close"
+        ],
+        "type": "double"
+      },
+      {
+        "available_at": "After that earlier session closes.",
+        "definition": "log(1 + previous accepted Volume); null for unavailable volume.",
+        "justification": "Compresses the scale of earlier trading volume while retaining missingness.",
+        "name": "log_previous_volume",
+        "source": [
+          "volume"
+        ],
+        "type": "double"
+      }
+    ],
+    "final_date_policy": "Precautionary exclusion after the cutoff; an incomplete session is suspected, not established.",
+    "first_year": 1962,
+    "key": [
+      "ticker",
+      "date"
+    ],
+    "last_complete_date": "2024-11-01",
+    "last_year": 2024,
+    "max_price": null,
+    "max_reject_fraction": 0.1,
+    "missing_policy": "Reject absent key/OHLC; retain absent optional numeric values; never impute the label.",
+    "ohlc_relative_tolerance": 1e-06,
+    "price_policy_note": "",
+    "registration": {
+      "catalog": "dsai3202_databricks",
+      "enabled": true,
+      "schema": "s_60100358"
+    },
+    "required_prices": [
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "workflow_revision": "stock-workflow-v3-2026-12-03"
+  },
+  "contract_sha256": "0443043c39392b1213103a34277b777b2eb5adb471777c18557a6cd55ba99bbf",
+  "environment": {
+    "matplotlib": "3.10.0",
+    "python": "3.12.3",
+    "spark": "4.1.0"
+  },
+  "expected_rows": 34646258,
+  "input_inventory_sha256": "0467c7a2c4b5756f68e39861f9e647e69c1c95c1f4b5df1d7b54fd4a62050f33",
+  "input_path": "abfss://processed@stockforcasting60100358.dfs.core.windows.net/stock_phase1/workflow_v3/full/runs/152883097264826/input",
+  "input_version": "b41ac75574e163a41c324a0cccd4fe49edb5192bfa4c52b4d52f22992b2699ea",
+  "inventory_hash_scope": "Names, sizes and modification times; not file-content hashes.",
+  "prepare_seconds": 287.16,
+  "publication_before_test": null,
+  "reject_reason_counts": {
+    "incomplete_session": 6174,
+    "inconsistent_ohlc": 1416,
+    "invalid_stock_splits": 3,
+    "missing_open": 109,
+    "nonpositive_price": 1192146
+  },
+  "rejected_inventory_sha256": "9b35a9763f378b4d51281f74df5449fdaf3143783b8b4c169a924c7d8962adb5",
+  "rejected_path": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/rejected",
+  "row_counts": {
+    "accepted": 33446410,
+    "input": 34646258,
+    "rejected": 1199848
+  },
+  "run_id": "152883097264826",
+  "scenario": "full",
+  "source_identity": {
+    "adf_input_path": "abfss://processed@stockforcasting60100358.dfs.core.windows.net/stock_phase1/stocks/release-2/",
+    "adf_inventory_sha256": "6e394371afcc0e22abca521d9d254170f4e1e6b1bbda900965e75a496876c953",
+    "adf_run_id": "a7ad42d5-00a4-4b01-9d6a-674e2f20a7f2",
+    "hash_verification": "Pinned from the original receipt; not recomputed by this workflow.",
+    "original_csv_bytes": 3512208588,
+    "original_csv_sha256": "f29b6abf161eeb97832f1d7ae918e7fe3b67c54334a342710bdb5c48ccb45f98",
+    "raw_path": "abfss://raw@stockforcasting60100358.dfs.core.windows.net/stock_phase1/releases/f29b6abf161eeb97832f1d7ae918e7fe3b67c54334a342710bdb5c48ccb45f98/all_stock_data.csv",
+    "source_release": 2,
+    "source_url": "https://www.kaggle.com/datasets/jakewright/9000-tickers-of-stock-market-data-full-history"
+  },
+  "started_utc": "2026-12-03T03:12:00.230183+00:00",
+  "workflow_revision": "stock-workflow-v3-2026-12-03"
+}
