@@ -1,0 +1,11 @@
+$schema: https://azuremlschemas.azureedge.net/latest/featureStoreEntity.schema.json
+name: StockTicker
+version: "1"
+description: A stock ticker with dated feature observations for the stock forecasting project.
+index_columns:
+  - name: ticker
+    type: string
+tags:
+  course: dsai3202
+  project: stock-forecasting
+  stage: feature-registration

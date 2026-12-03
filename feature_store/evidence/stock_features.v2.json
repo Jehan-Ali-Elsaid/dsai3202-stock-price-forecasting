@@ -1,0 +1,17 @@
+{
+  "description": "Five stock predictors for current-session Close prediction after opening. Historical features use earlier accepted sessions. event_ts is a daily date index.",
+  "entities": [
+    "azureml:StockTicker:1"
+  ],
+  "name": "stock_features",
+  "specification": {
+    "path": "azureml://subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourcegroups/rg-dsai3202-jahan-60100358/workspaces/fsdsai320260100358/datastores/workspaceblobstore/paths/LocalUpload/31ee7136a3ef8992ca6e2975de8610b598858ffd8c4eb6d2da36c05308d9f8b8/stock_features_v2"
+  },
+  "stage": "Development",
+  "tags": {
+    "project": "stock-forecasting",
+    "source_run": "152883097264826",
+    "variant": "open-and-history"
+  },
+  "version": "2"
+}

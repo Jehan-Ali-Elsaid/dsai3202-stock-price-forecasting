@@ -1,0 +1,25 @@
+{
+  "status": "prepared",
+  "source_run_id": "152883097264826",
+  "source_success_report": "curated/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/success.json",
+  "source_features_path": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/workflow_v3/full/runs/152883097264826/features_v2",
+  "source_input_version": "b41ac75574e163a41c324a0cccd4fe49edb5192bfa4c52b4d52f22992b2699ea",
+  "source_output_version": "50f400a9b5b93a836e3994b0bcd701a0bb90aa3bbf7161adf6d44d3697e7775c",
+  "source_code_version": "768181948c44f6eb194685bc07f60c53a2259578",
+  "script_sha256": "f2f3ff53e9b27259af3f07a17482ccf46663cfa2c82bd8c814f2f4252f257161",
+  "rows": 33446410,
+  "part_files": 1056,
+  "source_path_for_spec": "abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/feature_store/stock_features/152883097264826/daily_ts_v1/data/*.parquet",
+  "timestamp_column": "event_ts",
+  "timestamp_type": "timestamp[us, tz=UTC]",
+  "timestamp_assumption": "Trading-date index at midnight UTC; actual intraday availability is not established.",
+  "features": [
+    "open_price",
+    "previous_close",
+    "mean_close_previous_5",
+    "previous_range_fraction",
+    "log_previous_volume"
+  ],
+  "target_column": "label",
+  "verification": "All source/output schemas and per-file row counts; date/timestamp roundtrip for every batch. No full-value output comparison."
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "dataType": "Double",
+    "description": null,
+    "name": "open_price",
+    "tags": null
+  },
+  {
+    "dataType": "Double",
+    "description": null,
+    "name": "previous_close",
+    "tags": null
+  },
+  {
+    "dataType": "Double",
+    "description": null,
+    "name": "mean_close_previous_5",
+    "tags": null
+  },
+  {
+    "dataType": "Double",
+    "description": null,
+    "name": "previous_range_fraction",
+    "tags": null
+  },
+  {
+    "dataType": "Double",
+    "description": null,
+    "name": "log_previous_volume",
+    "tags": null
+  }
+]

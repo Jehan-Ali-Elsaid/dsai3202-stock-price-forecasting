@@ -1,0 +1,17 @@
+{
+  "description": "Open-only baseline definition for predicting the current session Close after opening. event_ts is a daily date index.",
+  "entities": [
+    "azureml:StockTicker:1"
+  ],
+  "name": "stock_features",
+  "specification": {
+    "path": "azureml://subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourcegroups/rg-dsai3202-jahan-60100358/workspaces/fsdsai320260100358/datastores/workspaceblobstore/paths/LocalUpload/8671334dd784bc08e30ed9345be4c1865e13c2c0e2a31674f1b1af830a870c74/stock_features_v1"
+  },
+  "stage": "Development",
+  "tags": {
+    "project": "stock-forecasting",
+    "source_run": "152883097264826",
+    "variant": "open-only-baseline"
+  },
+  "version": "1"
+}

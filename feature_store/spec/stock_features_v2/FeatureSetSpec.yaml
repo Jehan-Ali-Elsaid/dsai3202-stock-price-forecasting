@@ -1,0 +1,20 @@
+$schema: http://azureml/sdk-2-0/FeatureSetSpec.json
+source:
+  type: parquet
+  path: abfss://curated@stockforcasting60100358.dfs.core.windows.net/stock_phase1/project_data/feature_store/stock_features/152883097264826/daily_ts_v1/data/*.parquet
+  timestamp_column:
+    name: event_ts
+features:
+- name: open_price
+  type: double
+- name: previous_close
+  type: double
+- name: mean_close_previous_5
+  type: double
+- name: previous_range_fraction
+  type: double
+- name: log_previous_volume
+  type: double
+index_columns:
+- name: ticker
+  type: string

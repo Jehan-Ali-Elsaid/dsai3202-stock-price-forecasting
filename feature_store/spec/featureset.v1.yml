@@ -1,0 +1,14 @@
+$schema: https://azuremlschemas.azureedge.net/latest/featureset.schema.json
+name: stock_features
+version: '1'
+description: Open-only baseline definition for predicting the current session Close
+  after opening. event_ts is a daily date index.
+entities:
+- azureml:StockTicker:1
+specification:
+  path: ./stock_features_v1
+stage: Development
+tags:
+  project: stock-forecasting
+  source_run: '152883097264826'
+  variant: open-only-baseline

@@ -1,0 +1,14 @@
+$schema: https://azuremlschemas.azureedge.net/latest/featureset.schema.json
+name: stock_features
+version: '2'
+description: Five stock predictors for current-session Close prediction after opening.
+  Historical features use earlier accepted sessions. event_ts is a daily date index.
+entities:
+- azureml:StockTicker:1
+specification:
+  path: ./stock_features_v2
+stage: Development
+tags:
+  project: stock-forecasting
+  source_run: '152883097264826'
+  variant: open-and-history

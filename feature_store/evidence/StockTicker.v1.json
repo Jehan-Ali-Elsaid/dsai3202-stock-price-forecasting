@@ -1,0 +1,17 @@
+{
+  "description": "A stock ticker with dated feature observations for the stock forecasting project.",
+  "index_columns": [
+    {
+      "name": "ticker",
+      "type": "string"
+    }
+  ],
+  "name": "StockTicker",
+  "stage": "Development",
+  "tags": {
+    "course": "dsai3202",
+    "project": "stock-forecasting",
+    "stage": "feature-registration"
+  },
+  "version": "1"
+}
